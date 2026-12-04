@@ -32,7 +32,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Header and Navigation (Flexbox) */
 header {
   grid-column: 1 / -1;
   background-color: #1f3a52;
@@ -79,7 +78,6 @@ nav a:hover {
   text-decoration: none;
 }
 
-/* Main Content */
 main {
   display: flex;
   flex-direction: column;
@@ -135,7 +133,6 @@ figcaption {
   margin-top: 6px;
 }
 
-/* Modules Section (CSS Grid with Spanning) */
 .modules-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -176,12 +173,37 @@ figcaption {
   height: 220px;
 }
 
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.course-meta span {
+  background-color: #e6eef5;
+  color: #1f3a52;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
 .modules-grid article a {
   margin-top: auto;
   font-weight: bold;
 }
 
-/* Study Guides Section (Flexbox) */
+.overview-list {
+  margin-bottom: 12px;
+}
+
+.total-time {
+  font-weight: bold;
+  color: #1f3a52;
+  margin-bottom: 0;
+}
+
 .guides-list {
   list-style: none;
   display: flex;
@@ -210,7 +232,6 @@ figcaption {
   margin-bottom: 6px;
 }
 
-/* Multimedia Section (CSS Grid) */
 .media-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -235,7 +256,6 @@ audio {
   margin-top: 6px;
 }
 
-/* Sidebar */
 aside {
   display: flex;
   flex-direction: column;
@@ -270,7 +290,6 @@ aside h2 {
   margin-bottom: 0;
 }
 
-/* Footer (CSS Grid) */
 footer {
   grid-column: 1 / -1;
   background-color: #1f3a52;
@@ -318,7 +337,6 @@ footer a:hover {
   font-size: 0.85rem;
 }
 
-/* Tablet Layout */
 @media (max-width: 900px) {
   body {
     grid-template-columns: 1fr;
@@ -338,7 +356,6 @@ footer a:hover {
   }
 }
 
-/* Mobile Layout */
 @media (max-width: 600px) {
   body {
     padding: 10px;

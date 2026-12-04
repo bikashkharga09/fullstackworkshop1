@@ -1,3 +1,11 @@
+<?php
+require_once 'data.php';
+require_once 'functions.php';
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,6 +23,7 @@
       <ul>
         <li><a href="#intro">Home</a></li>
         <li><a href="#modules">Modules</a></li>
+        <li><a href="#beginner-courses">Beginner</a></li>
         <li><a href="#guides">Study Guides</a></li>
         <li><a href="#media">Media</a></li>
         <li><a href="#notices">Notices</a></li>
@@ -43,44 +52,47 @@
     <section id="modules" class="modules-grid">
       <h2>Course Modules</h2>
 
-      <article class="featured">
-        <img
-          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
-          alt="Laptop screen showing HTML and CSS code in an editor"
-        >
-        <h3>Web Technologies (HTML &amp; CSS)</h3>
-        <p>
-          Covers page structure with semantic HTML5 elements, styling with CSS, Flexbox alignment,
-          CSS Grid layouts, and responsive design for mobile, tablet, and desktop screens.
-        </p>
-        <a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">Open MDN Web Guide</a>
-      </article>
+      <?php foreach ($featuredCourses as $course): ?>
+        <article<?= $course["featured"] ? ' class="featured"' : '' ?>>
+          <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+          <p class="course-meta">
+            <span><?= $course["category"]["Level"] ?></span>
+            <span><?= $course["category"]["Length"] ?></span>
+          </p>
+          <h3><?= $course["title"] ?></h3>
+          <p><?= $course["description"] ?></p>
+          <a href="<?= $course["link"] ?>" target="_blank" rel="noopener"><?= $course["linkText"] ?></a>
+        </article>
+      <?php endforeach; ?>
+    </section>
 
-      <article>
-        <img
-          src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80"
-          alt="Java source code displayed on a computer monitor"
-        >
-        <h3>Java Programming</h3>
-        <p>
-          Covers variables, arithmetic operators, user input with Scanner, constructors, and
-          basic object-oriented programming exercises.
-        </p>
-        <a href="https://docs.oracle.com/javase/tutorial/" target="_blank" rel="noopener">View Java Docs</a>
-      </article>
+    <section id="beginner-courses" class="modules-grid">
+      <h2>Beginner Courses</h2>
 
-      <article>
-        <img
-          src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80"
-          alt="Handwritten math equations and sketches in a notebook"
-        >
-        <h3>Mathematics for Computing</h3>
-        <p>
-          Includes practice sheets on sets, logic gates, functions, derivatives, and basic
-          problem-solving methods used in computer science.
-        </p>
-        <a href="https://www.khanacademy.org/math" target="_blank" rel="noopener">Practice on Khan Academy</a>
-      </article>
+      <?php foreach ($beginnerCourses as $course): ?>
+        <article>
+          <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+          <p class="course-meta">
+            <span><?= $course["category"]["Level"] ?></span>
+            <span><?= $course["category"]["Length"] ?></span>
+          </p>
+          <h3><?= $course["title"] ?></h3>
+          <p><?= $course["description"] ?></p>
+          <a href="<?= $course["link"] ?>" target="_blank" rel="noopener"><?= $course["linkText"] ?></a>
+        </article>
+      <?php endforeach; ?>
+    </section>
+
+    <section id="overview">
+      <h2>Courses at a Glance</h2>
+
+      <ul class="bullet-list overview-list">
+        <?php foreach ($courseSummaries as $summary): ?>
+          <li><?= $summary ?></li>
+        <?php endforeach; ?>
+      </ul>
+
+      <p class="total-time">Total study time: <?= formatDuration($totalWeeks) ?></p>
     </section>
 
     <section id="guides">
@@ -147,7 +159,7 @@
     <section>
       <h2>Announcements</h2>
       <ul class="notice-list">
-        <li><strong>Week 1 Workshop:</strong> Responsive HTML &amp; CSS site due Friday.</li>
+        <li><strong>Week 2 Workshop:</strong> PHP arrays and reusable functions due Friday.</li>
         <li><strong>Java Tutorial:</strong> Constructor and Scanner practice uploaded.</li>
         <li><strong>Lab Hours:</strong> Computer lab is open 10:00 AM to 4:00 PM.</li>
       </ul>
@@ -176,7 +188,7 @@
   <footer>
     <section>
       <h3>CampusNotes</h3>
-      <p>A basic student learning resource platform created for the Week 1 HTML and CSS workshop.</p>
+      <p>A student learning resource platform updated with PHP arrays and functions for the Week 2 workshop.</p>
     </section>
 
     <section>
@@ -184,6 +196,7 @@
       <ul>
         <li><a href="#intro">Home</a></li>
         <li><a href="#modules">Modules</a></li>
+        <li><a href="#beginner-courses">Beginner</a></li>
         <li><a href="#guides">Study Guides</a></li>
         <li><a href="#media">Media</a></li>
       </ul>
@@ -195,7 +208,7 @@
       <p>Department of Computer Science</p>
     </section>
 
-    <p class="copyright">&copy; 2026 CampusNotes. Week 1 Workshop Project.</p>
+    <p class="copyright">&copy; 2026 CampusNotes. Week 2 Workshop Project.</p>
   </footer>
 
 </body>
